@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Data & model artifacts (regenerate via the pipeline; not tracked)
+britannica_data/
+britannica_txt/
+combined_encyclopedia.txt
+encyclopedia_cleaned.txt
+corpus_split*/
+models/
+models_babylm*/
+cache/
+*.safetensors
+*.bin
+*.pt
+
+# Eval outputs / logs
+eval_results*/
+slurm/
+*.log
+
+# OS
+.DS_Store

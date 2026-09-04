@@ -1,0 +1,25 @@
+data:
+  tokenizer_path: "./models/tokenizer-clean.json"
+  train_path: "./corpus_split/train.txt"
+  eval_path: "./corpus_split/val.txt"
+  seq_length: 128
+  eval_samples: 8192
+
+model:
+  type: "GPT2"
+  name: "GPT2-705M"
+  hidden_size: 1536
+  intermediate_size: 6144
+  n_layer: 24
+  n_head: 16
+
+training:
+  lr: 2.5e-4
+  batch_size: 256
+  num_epochs: 6
+  gradient_accumulation_steps: 16
+  warmup_steps: 300
+  fp16: True
+
+logging: 
+  output_dir: "./models/"

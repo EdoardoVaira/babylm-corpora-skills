@@ -1,0 +1,20 @@
+# Environment used for all training and evaluation:
+# Python 3.9.25, single NVIDIA A40 (CUDA 12.8).
+torch==2.8.0
+transformers==4.57.6
+accelerate==1.10.1
+tokenizers==0.22.2
+datasets==4.5.0
+safetensors==0.7.0
+huggingface-hub==0.36.2
+numpy==1.26.4
+
+# Britannica scraping / cleaning pipeline
+beautifulsoup4==4.12.3
+lxml==5.3.0
+requests==2.32.3
+aiofiles==24.1.0
+backoff==2.2.1
+regex==2024.11.6
+PyYAML==6.0.2
+tqdm==4.67.0

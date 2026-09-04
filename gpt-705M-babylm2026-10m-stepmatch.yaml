@@ -1,0 +1,34 @@
+data:
+  # Recovered copy of the BabyLM 2026 10M tokenizer (original
+  # models_babylm2026_10m/tokenizer-clean.json was deleted from the cluster);
+  # taken from the seed-43 Llama model dir and fingerprint-verified: it
+  # reproduces the original encoded train length of 19,518,278 tokens.
+  tokenizer_path: "./models_babylm2026_10m_stepmatch/tokenizer-clean.json"
+  train_path: "./corpus_split_babylm2026_10m/train.txt"
+  eval_path: "./corpus_split_babylm2026_10m/val.txt"
+  seq_length: 128
+  eval_samples: 8192
+
+model:
+  type: "GPT2"
+  name: "GPT2-705M"
+  hidden_size: 1536
+  intermediate_size: 6144
+  n_layer: 24
+  n_head: 16
+
+training:
+  lr: 2.5e-4
+  batch_size: 256
+  num_epochs: 6
+  # Step-matched control: cap at the Britannica 10M GPT-2 teacher's total
+  # optimizer steps (6 epochs x 434 = 2604) so both corpora see
+  # the same number of 128-token sequence presentations.
+  max_steps: 2604
+  gradient_accumulation_steps: 16
+  warmup_steps: 300
+  fp16: True
+  seed: 2023
+
+logging:
+  output_dir: "./models_babylm2026_10m_stepmatch/"

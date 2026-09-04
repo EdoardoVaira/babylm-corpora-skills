@@ -1,0 +1,26 @@
+data:
+  tokenizer_path: "./models_babylm2026_10m/tokenizer-clean.json"
+  train_path: "./corpus_split_babylm2026_10m/train.txt"
+  eval_path: "./corpus_split_babylm2026_10m/val.txt"
+  seq_length: 128
+  eval_samples: 8192
+
+model:
+  type: "Llama"
+  name: "Llama-360M"
+  hidden_size: 1024
+  intermediate_size: 3072
+  n_layer: 24
+  n_head: 8
+
+training:
+  lr: 3e-4
+  batch_size: 128
+  num_epochs: 4
+  gradient_accumulation_steps: 8
+  warmup_steps: 300
+  fp16: True
+  seed: 2023
+
+logging:
+  output_dir: "./models_babylm2026_10m/"
