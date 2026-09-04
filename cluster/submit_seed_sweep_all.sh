@@ -68,10 +68,10 @@ for path in \
   "${BRIT37_CORPUS}/train.txt" "${BRIT37_CORPUS}/val.txt" "${BRIT37_TOKENIZER}" \
   "${BABY10_CORPUS}/train.txt" "${BABY10_CORPUS}/val.txt" "${BABY10_TOKENIZER}" \
   "${BABY37_CORPUS}/train.txt" "${BABY37_CORPUS}/val.txt" "${BABY37_TOKENIZER}" \
-  "${PROJECT_DIR}/llama-360M-babylm.yaml" "${PROJECT_DIR}/gpt-705M-babylm.yaml" "${PROJECT_DIR}/gptj-705M-babylm.yaml" \
-  "${PROJECT_DIR}/llama-360M.yaml" "${PROJECT_DIR}/gpt-705M.yaml" \
-  "${PROJECT_DIR}/llama-360M-babylm2026-10m.yaml" "${PROJECT_DIR}/gpt-705M-babylm2026-10m.yaml" "${PROJECT_DIR}/gptj-705M-babylm2026-10m.yaml" \
-  "${PROJECT_DIR}/llama-360M-babylm2026-37m.yaml" "${PROJECT_DIR}/gpt-705M-babylm2026-37m.yaml"; do
+  "${PROJECT_DIR}/configs/llama-360M-babylm.yaml" "${PROJECT_DIR}/configs/gpt-705M-babylm.yaml" "${PROJECT_DIR}/configs/gptj-705M-babylm.yaml" \
+  "${PROJECT_DIR}/configs/llama-360M.yaml" "${PROJECT_DIR}/configs/gpt-705M.yaml" \
+  "${PROJECT_DIR}/configs/llama-360M-babylm2026-10m.yaml" "${PROJECT_DIR}/configs/gpt-705M-babylm2026-10m.yaml" "${PROJECT_DIR}/configs/gptj-705M-babylm2026-10m.yaml" \
+  "${PROJECT_DIR}/configs/llama-360M-babylm2026-37m.yaml" "${PROJECT_DIR}/configs/gpt-705M-babylm2026-37m.yaml"; do
   require_path "${path}"
 done
 
@@ -85,16 +85,16 @@ model_root = Path("${MODEL_ROOT}")
 seed = int("${SEED}")
 
 configs = [
-    ("llama-360M-babylm.yaml", "britannica_10m", "Britannica10M-Llama-360M-s%d" % seed),
-    ("gpt-705M-babylm.yaml", "britannica_10m", "Britannica10M-GPT2-705M-s%d" % seed),
-    ("gptj-705M-babylm.yaml", "britannica_10m", "Britannica10M-GPTJ-705M-s%d" % seed),
-    ("llama-360M.yaml", "britannica_37m", "Britannica37M-Llama-360M-s%d" % seed),
-    ("gpt-705M.yaml", "britannica_37m", "Britannica37M-GPT2-705M-s%d" % seed),
-    ("llama-360M-babylm2026-10m.yaml", "babylm2026_10m", "BabyLM2026-10M-Llama-360M-s%d" % seed),
-    ("gpt-705M-babylm2026-10m.yaml", "babylm2026_10m", "BabyLM2026-10M-GPT2-705M-s%d" % seed),
-    ("gptj-705M-babylm2026-10m.yaml", "babylm2026_10m", "BabyLM2026-10M-GPTJ-705M-s%d" % seed),
-    ("llama-360M-babylm2026-37m.yaml", "babylm2026_37m", "BabyLM2026-37M-Llama-360M-s%d" % seed),
-    ("gpt-705M-babylm2026-37m.yaml", "babylm2026_37m", "BabyLM2026-37M-GPT2-705M-s%d" % seed),
+    ("configs/llama-360M-babylm.yaml", "britannica_10m", "Britannica10M-Llama-360M-s%d" % seed),
+    ("configs/gpt-705M-babylm.yaml", "britannica_10m", "Britannica10M-GPT2-705M-s%d" % seed),
+    ("configs/gptj-705M-babylm.yaml", "britannica_10m", "Britannica10M-GPTJ-705M-s%d" % seed),
+    ("configs/llama-360M.yaml", "britannica_37m", "Britannica37M-Llama-360M-s%d" % seed),
+    ("configs/gpt-705M.yaml", "britannica_37m", "Britannica37M-GPT2-705M-s%d" % seed),
+    ("configs/llama-360M-babylm2026-10m.yaml", "babylm2026_10m", "BabyLM2026-10M-Llama-360M-s%d" % seed),
+    ("configs/gpt-705M-babylm2026-10m.yaml", "babylm2026_10m", "BabyLM2026-10M-GPT2-705M-s%d" % seed),
+    ("configs/gptj-705M-babylm2026-10m.yaml", "babylm2026_10m", "BabyLM2026-10M-GPTJ-705M-s%d" % seed),
+    ("configs/llama-360M-babylm2026-37m.yaml", "babylm2026_37m", "BabyLM2026-37M-Llama-360M-s%d" % seed),
+    ("configs/gpt-705M-babylm2026-37m.yaml", "babylm2026_37m", "BabyLM2026-37M-GPT2-705M-s%d" % seed),
 ]
 
 for base_name, group, alias in configs:

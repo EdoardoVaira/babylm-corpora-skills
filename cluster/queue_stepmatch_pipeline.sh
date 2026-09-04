@@ -56,8 +56,8 @@ require_absent() {
   fi
 }
 
-require_path "${PROJECT_DIR}/llama-360M-babylm2026-10m-stepmatch.yaml"
-require_path "${PROJECT_DIR}/gpt-705M-babylm2026-10m-stepmatch.yaml"
+require_path "${PROJECT_DIR}/configs/llama-360M-babylm2026-10m-stepmatch.yaml"
+require_path "${PROJECT_DIR}/configs/gpt-705M-babylm2026-10m-stepmatch.yaml"
 require_path "${TEACHER_SBATCH}"
 require_path "${STUDENT_SBATCH}"
 require_path "${STUDENT_NOKD_SBATCH}"
@@ -87,12 +87,12 @@ submit() {
 
 llama_job="$(submit train sm2026-10m-llama - "${MODEL_ROOT}/Llama-360M" - "${LLAMA_MAX_STEPS}" \
   -p "${TRAIN_PARTITION}" \
-  --export=ALL,PROJECT_DIR="${PROJECT_DIR}",CONFIG="llama-360M-babylm2026-10m-stepmatch.yaml" \
+  --export=ALL,PROJECT_DIR="${PROJECT_DIR}",CONFIG="configs/llama-360M-babylm2026-10m-stepmatch.yaml" \
   "${TEACHER_SBATCH}")"
 
 gpt2_job="$(submit train sm2026-10m-gpt2 - "${MODEL_ROOT}/GPT2-705M" - "${GPT2_MAX_STEPS}" \
   -p "${TRAIN_PARTITION}" \
-  --export=ALL,PROJECT_DIR="${PROJECT_DIR}",CONFIG="gpt-705M-babylm2026-10m-stepmatch.yaml" \
+  --export=ALL,PROJECT_DIR="${PROJECT_DIR}",CONFIG="configs/gpt-705M-babylm2026-10m-stepmatch.yaml" \
   "${TEACHER_SBATCH}")"
 
 nokd_job="$(submit train sm2026-10m-student-nokd - "${MODEL_ROOT}/Baby-Llama-58M-NoKD" - "${STUDENT_MAX_STEPS}" \

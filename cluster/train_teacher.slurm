@@ -11,7 +11,7 @@
 set -euo pipefail
 
 PROJECT_DIR="${PROJECT_DIR:-${PWD}}"
-CONFIG="${CONFIG:-llama-360M.yaml}"
+CONFIG="${CONFIG:-configs/llama-360M.yaml}"
 PYTHON="${PYTHON:-python3}"
 VENV_PATH="${VENV_PATH:-${PROJECT_DIR}/.venv}"
 RESUME_FROM_CHECKPOINT="${RESUME_FROM_CHECKPOINT:-}"

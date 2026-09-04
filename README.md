@@ -52,9 +52,9 @@ pip install -r requirements.txt
 
 ## Reproducing the study
 
-Scripts are numbered in run order; configs are the `*.yaml` files in the repo
-root, each naming its own tokenizer, data, and output paths. Commands below show
-the **Britannica 10M** track; other tracks swap the config / paths.
+Scripts are numbered in run order; configs are the `*.yaml` files in `configs/`,
+each naming its own tokenizer, data, and output paths. Commands below show the
+**Britannica 10M** track; other tracks swap the config / paths.
 
 > **Directory naming.** For historical reasons the 10M *Britannica* track uses
 > `corpus_split_babylm/` and `models_babylm/`, the 37M *Britannica* track uses
@@ -97,9 +97,9 @@ python3 6_tokenizer.py --corpus-path corpus_split_babylm/train.txt \
 **4. Train teachers** (GPT-J only at the 10M budget):
 
 ```bash
-python3 7_train_teachers.py --config llama-360M-babylm.yaml
-python3 7_train_teachers.py --config gpt-705M-babylm.yaml
-python3 7_train_teachers.py --config gptj-705M-babylm.yaml   # 10M only
+python3 7_train_teachers.py --config configs/llama-360M-babylm.yaml
+python3 7_train_teachers.py --config configs/gpt-705M-babylm.yaml
+python3 7_train_teachers.py --config configs/gptj-705M-babylm.yaml   # 10M only
 ```
 
 **5. Distill the 58M student, and train the no-distillation baseline:**
@@ -152,7 +152,7 @@ matching total training exposure while keeping the corpus and tokenizer fixed
 ```
 1_scraper.py … 11_train_student_nokd.py   numbered pipeline (data → train)
 custom_dataset.py                          128-token slice dataset
-*.yaml                                     model + track configs
+configs/                                   model + track configs
 cluster/                                   Slurm wrappers + analysis scripts
 MANIFESTS.md                               split word/token counts, main results
 requirements.txt
